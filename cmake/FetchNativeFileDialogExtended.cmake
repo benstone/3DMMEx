@@ -5,6 +5,7 @@ FetchContent_Declare(
     GIT_REPOSITORY https://github.com/btzy/nativefiledialog-extended
 )
 
+option(NFD_PORTAL "Use XDG portal for native file dialogs" ON)
 FetchContent_MakeAvailable(
     nativefiledialog-extended
 )

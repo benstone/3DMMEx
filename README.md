@@ -45,14 +45,15 @@ For help with making a movie, check out the Help Machine in the Studio or the tu
     * Clang (optional)
 * Linux:
   * GCC
-  * Development libraries for SDL2, SDL2_ttf, GTK3 and Fontconfig
+  * Development libraries for SDL2, SDL2_ttf, D-Bus and Fontconfig
   * GStreamer development libraries (optional: enables video playback)
   * Zenity (optional: used for dialog boxes)
   * [Comic Sans MS font](https://corefonts.sourceforge.net/) (optional but strongly recommended!)
   * Installing dependencies:
-    * Ubuntu: `sudo apt install build-essential cmake ninja-build pkg-config libsdl2-dev libsdl2-ttf-dev libgtk-3-dev libfontconfig1-dev`
+    * Ubuntu: `sudo apt install build-essential cmake ninja-build pkg-config libsdl2-dev libsdl2-ttf-dev libdbus-1-dev libfontconfig1-dev`
     * For video playback, also install `libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev`
-    * For native file dialogs and a smoother experience, also install `zenity`
+    * For native message box dialogs, install `zenity` (only required for non-X11 systems)
+    * Native file dialogs require an XDG Desktop Portal backend. You can disable this by setting the CMake option `NFD_PORTAL=OFF`.
 * macOS:
   * Xcode tools
   * vcpkg
