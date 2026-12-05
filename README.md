@@ -45,12 +45,14 @@ For help with making a movie, check out the Help Machine in the Studio or the tu
     * Clang (optional)
 * Linux:
   * GCC
-  * Development libraries for SDL2, SDL2_ttf, gstreamer, GTK3, iconv and Fontconfig
+  * Development libraries for SDL2, SDL2_ttf, GTK3 and Fontconfig
+  * GStreamer development libraries (optional: enables video playback)
   * Zenity (optional: used for dialog boxes)
   * [Comic Sans MS font](https://corefonts.sourceforge.net/) (optional but strongly recommended!)
-  * gstreamer
   * Installing dependencies:
-    * Ubuntu: `sudo apt install g++ cmake ninja-build libsdl2-dev libsdl2-ttf-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libgtk-3-dev libfontconfig-dev zenity`
+    * Ubuntu: `sudo apt install build-essential cmake ninja-build pkg-config libsdl2-dev libsdl2-ttf-dev libgtk-3-dev libfontconfig1-dev`
+    * For video playback, also install `libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev`
+    * For native file dialogs and a smoother experience, also install `zenity`
 * macOS:
   * Xcode tools
   * vcpkg
@@ -87,13 +89,17 @@ Use CMake to build the project. The project includes a CMakePresets.json file th
 * To run 3DMM, run `dist/<preset-name>/3D Movie Maker.app`
   * The current deployment target is macOS 12.0 and later
 
-#### Building on other platforms
+#### Building on Linux
 
-* Run `cmake --preset <preset-name>`
-  * The recommended preset is `sdl-debug` for local development, or `sdl-relwithdebinfo` for release.
-* Run `cmake --build build/<preset-name> --target install`
-* To run tests, run `ctest --test-dir build/<preset-name>`
-* To run 3DMM, run `dist/<preset-name>/3dmovie`
+* Make sure CMake 3.28 or newer and Ninja are installed. Some Linux distributions ship an older CMake; the version requirement applies even if the `cmake` package is installed.
+* Configure and build:
+  ```sh
+  cmake --preset sdl-relwithdebinfo
+  cmake --build build/sdl-relwithdebinfo --target install
+  ```
+  Use `sdl-debug` instead of `sdl-relwithdebinfo` for a Debug build.
+* To run tests, run `ctest --test-dir build/sdl-relwithdebinfo`.
+* To run 3DMM, run `./dist/sdl-relwithdebinfo/3dmovie`.
 
 ## Contributing
 
