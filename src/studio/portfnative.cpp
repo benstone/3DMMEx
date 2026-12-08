@@ -6,6 +6,10 @@
 #include "studio.h"
 #include <nfd.h>
 
+#ifdef KAUAI_SDL
+#include <nfd_sdl2.h>
+#endif // KAUAI_SDL
+
 ASSERTNAME
 
 /***************************************************************************
@@ -68,6 +72,7 @@ bool FPortDisplayWithIds(FNI *pfni, bool fOpen, int32_t lFilterLabel, int32_t lF
     nfdu8char_t *nfdu8Path = pvNil;
     const int32_t cfilteritem = 1;
     nfdu8filteritem_t rgfilteritem[cfilteritem];
+    nfdwindowhandle_t hwndParent = {};
 
     vpcex->Suspend(fTrue);
 
@@ -126,14 +131,35 @@ bool FPortDisplayWithIds(FNI *pfni, bool fOpen, int32_t lFilterLabel, int32_t lF
         }
     }
 
+#ifdef KAUAI_SDL
+    {
+        // Try to set the parent to the main app window
+        SDL_Window *wnd = (SDL_Window *)vwig.hwndApp;
+
+        AssertDo(NFD_SetDisplayPropertiesFromSDLWindow(wnd), "Could not set display properties from SDL window");
+        AssertDo(NFD_GetNativeWindowFromSDLWindow(wnd, &hwndParent), "Could not set parent for native file dialog");
+    }
+#endif // KAUAI_SDL
+
     // Show the dialog
     if (fOpen)
     {
-        nfdret = NFD_OpenDialogU8(&nfdu8Path, rgfilteritem, cfilteritem, u8szInitialDir);
+        nfdopendialogu8args_t args = {};
+        args.filterList = rgfilteritem;
+        args.filterCount = cfilteritem;
+        args.defaultPath = u8szInitialDir;
+        args.parentWindow = hwndParent;
+        nfdret = NFD_OpenDialogU8_With(&nfdu8Path, &args);
     }
     else
     {
-        nfdret = NFD_SaveDialogU8(&nfdu8Path, rgfilteritem, cfilteritem, u8szInitialDir, u8szDefFileName);
+        nfdsavedialogu8args_t args = {};
+        args.filterList = rgfilteritem;
+        args.filterCount = cfilteritem;
+        args.defaultPath = u8szInitialDir;
+        args.defaultName = u8szDefFileName;
+        args.parentWindow = hwndParent;
+        nfdret = NFD_SaveDialogU8_With(&nfdu8Path, &args);
     }
 
     // Get the selected path
