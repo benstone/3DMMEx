@@ -89,9 +89,18 @@ bool FPortDisplayWithIds(FNI *pfni, bool fOpen, int32_t lFilterLabel, int32_t lF
 
     // Get default file name
     u8szDefFileName[0] = chNil;
-    if (pstnDefFileName != pvNil)
+    if (!fOpen && pstnDefFileName != pvNil && lpstrDefExt != pvNil)
     {
-        pstnDefFileName->GetUtf8Sz(u8szDefFileName);
+        FNI fniT;
+        stnT = *pstnDefFileName;
+
+        Assert(FcmpCompareUserRgch(lpstrDefExt, CchSz(lpstrDefExt), ksz3mm, CchSz(ksz3mm)) == fcmpEq,
+               "unexpected file extension passed to lpstrDefExt");
+        if (fniT.FBuildFromPath(pstnDefFileName, kftg3mm))
+        {
+            fniT.GetLeaf(&stnT);
+        }
+        stnT.GetUtf8Sz(u8szDefFileName);
     }
 
     // Get file format filter strings
